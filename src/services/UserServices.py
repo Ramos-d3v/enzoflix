@@ -1,10 +1,9 @@
-from http.client import REQUEST_URI_TOO_LONG
 import os, datetime
 from src.utils.DataValidator import DataValidator
 from src.models.Movie import Movie                 
 from src.services.JsonServices import JsonServices 
-from src.services.OMDBRequest import OMDBRequest  
-
+from src.services.OMDBRequest import OMDBRequest
+from src.utils.ForceInput import ForceInput
 
 class UserServices:
 
@@ -162,5 +161,40 @@ class UserServices:
         
         return
 
+    @staticmethod
+    def search_stock(comand:int) -> list | None:
+        stock_path = os.path.join("src", "DB", "Stock.json")
+        stock_data = JsonServices.open_json_file(stock_path) 
+        
+        if stock_data is None:
+            print("O estoque esta vazaio")    
+            return
+        
+        movie_res = []
 
+        match comand:
+            case 1:
+                print("Exibindo todo o estoque...")
+                return stock_data
+            case 2:
+                print("Pesquisando por Nome...")
+                name_movie = ForceInput.force_str("Coloque o filme que você quer pesquisar: ")
+                for movies in stock_data:
+                    if name_movie.lower() == movies['title'].lower():
+                        movie_res.append(movies)
+                return movie_res  
+            case 3:
+                print("Pesquisando por gênero...")
+                autor = ForceInput.force_str("Coloque o autor que você quer pesquisar: ")
+                for movies in stock_data:
+                    if autor.lower() == movies['genre'].lower():
+                        movie_res.append(movies)
+                return movie_res
+            case 4:
+                print("pesquisando por ano")
+                year = ForceInput.force_int("Coloque o ano que você quer pesquisar: ")
+                for movies in stock_data:
+                    if year == movies['years']:
+                        movie_res.append(movies)
+                return movie_res
 

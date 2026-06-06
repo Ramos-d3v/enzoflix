@@ -88,7 +88,18 @@ class Menu:
                     quantity = ForceInput.force_int("Digite a quantidade: ")
                     UserServices.sum_stock(id_movie, quantity)
                 case 5:
-                    print("Pesquisar por Nome/Autor")
+                    print("Pesquisar por Nome/Autor/ano")
+                    print("1 - Ver Todos os filmes")
+                    print("2 - Nome")
+                    print("3 - Autor")
+                    print("4 - Ano")
+                    search_comand = ForceInput.force_int("Digite pelo que quer procurar: ")
+                    filter = UserServices.search_stock(search_comand)
+                    if filter:
+                        for id_movie, movie in enumerate(filter):
+                            print(f"id: {id_movie + 1} - Movie: {movie['title']} - Quantity: {movie['quantity']} - Price: {movie['valor']}")
+                    else:
+                        print("Nenhum filme encontrado")
                 case 6:
                     print("Promoções")
                 case 7:
