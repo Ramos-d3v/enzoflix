@@ -198,3 +198,21 @@ class UserServices:
                         movie_res.append(movies)
                 return movie_res
 
+
+
+
+
+
+    @staticmethod
+    def show_nota_fiscal() -> None:
+        sales_path = os.path.join("src", "DB", "Sells.json")
+        sales_data = JsonServices.open_json_file(sales_path)
+
+        if sales_data is None:
+            print("Sem vendas registradas")
+            return
+        for sales in sales_data:
+            print(f"RELATORIO DE VENDAS \nid:{sales['id_movie']}\nQuantidade Vendida: {sales['quantity']}\nValor de venda: {sales['valor']}\nData da venda: {sales['date ']}")
+            
+        return
+    

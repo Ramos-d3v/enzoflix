@@ -103,7 +103,7 @@ class Menu:
                 case 6:
                     print("Promoções")
                 case 7:
-                    print("Nota fiscal (vendas da Sessão)")
+                    
                 case 8:
                     print("Painel de estatísticas e balanço")
                 case _:
