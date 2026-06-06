@@ -1,3 +1,4 @@
+from http.client import REQUEST_URI_TOO_LONG
 import os, datetime
 from src.utils.DataValidator import DataValidator
 from src.models.Movie import Movie                 
@@ -118,7 +119,27 @@ class UserServices:
         JsonServices.save_json_file(sells_path, sells_data)
 
 
+    @staticmethod
+    def alter_price(id_movie: int, new_price:float) -> None:
+        stock_path = os.path.join("src", "DB", "Stock.json")
+        sales_path = os.path.join("src", "DB", "Sells.json")
 
+        stock_data = JsonServices.open_json_file(stock_path)
+        sales_data = JsonServices.open_json_file(sales_path)
+
+        if stock_data is None:
+            print("O estoque esta vazaio")
+            return None
+        
+        DataValidator.verify_id(id_movie, stock_data)
+
+        try:
+            stock_data[id_movie - 1]['valor'] = new_price
+            JsonServices.save_json_file(stock_path, stock_data)
+       
+        except Exception as e:
+            print("Erro: ao atulaizar o preço.") 
+            return None
 
 
 
