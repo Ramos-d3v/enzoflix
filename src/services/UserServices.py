@@ -121,12 +121,10 @@ class UserServices:
 
     @staticmethod
     def alter_price(id_movie: int, new_price:float) -> None:
+
         stock_path = os.path.join("src", "DB", "Stock.json")
-        sales_path = os.path.join("src", "DB", "Sells.json")
-
         stock_data = JsonServices.open_json_file(stock_path)
-        sales_data = JsonServices.open_json_file(sales_path)
-
+        
         if stock_data is None:
             print("O estoque esta vazaio")
             return None
@@ -140,6 +138,29 @@ class UserServices:
         except Exception as e:
             print("Erro: ao atulaizar o preço.") 
             return None
+
+    @staticmethod
+    def sum_stock(id_movie: int, quantity: int) -> None:
+
+        stock_path = os.path.join("src", "DB", "Stock.json")
+        stock_data = JsonServices.open_json_file(stock_path)
+
+        if stock_data is None:
+            print("O estoque esta vazaio")
+            return None
+        
+        if quantity <= 0:
+            print("Quantidade invalida")
+            return
+         
+       
+        try:
+            stock_data[id_movie - 1]['quantity'] += quantity
+            JsonServices.save_json_file(stock_path, stock_data)
+        except Exception as e:
+            print("Erro: ao atulaizar o preço", e)
+        
+        return
 
 
 

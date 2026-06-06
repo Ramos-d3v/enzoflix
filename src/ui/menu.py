@@ -79,11 +79,14 @@ class Menu:
                     UserServices.register_film(tittle, quantity, valor ,url)
                 case 3:
                     print("Alterar preço de um filme")
-                    id_movie = ForceInput.force_int("Digite o id do filme que quer vender:  ")
+                    id_movie = ForceInput.force_int("Digite o id do filme que quer alterar o preço:  ")
                     new_price = ForceInput.force_float("Digite o novo preço: ")
                     UserServices.alter_price(id_movie, new_price)
                 case 4:
                     print("Repor estoque de um filme")
+                    id_movie = ForceInput.force_int("Digite o id do filme que quer repor o estoque:  ")
+                    quantity = ForceInput.force_int("Digite a quantidade: ")
+                    UserServices.sum_stock(id_movie, quantity)
                 case 5:
                     print("Pesquisar por Nome/Autor")
                 case 6:
