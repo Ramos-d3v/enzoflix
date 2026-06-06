@@ -1,16 +1,14 @@
-import os
+import os, datetime
+from src.utils.DataValidator import DataValidator
 from src.models.Movie import Movie                 
 from src.services.JsonServices import JsonServices 
-from src.services.OMDBRequest import OMDBRequest   
+from src.services.OMDBRequest import OMDBRequest  
+
 
 class UserServices:
 
-    
-
-        
-
     @staticmethod
-    def register_film(tittle: str, quantidade: int ,url:str) -> dict | None:
+    def register_film(tittle: str, quantidade: int, valor: float ,url:str) -> dict | None:
 
         #tratamento caso tenha espaço 
         tittle = tittle.replace(" ", "+").lower()
@@ -53,6 +51,7 @@ class UserServices:
             new_movie = validate_movie.model_dump()
             
             new_movie['quantity'] = quantidade
+            new_movie['valor'] = valor
 
             if new_movie in stock_data:
                 print("Filme já cadastrado")
@@ -69,6 +68,57 @@ class UserServices:
             print("Erro ao processar os dados do filme:", e)
             return 
     
+    @staticmethod
+    def register_movie_sell(id_movie: int, quantity: int) -> None:
+        stock_path = os.path.join('src', 'DB', 'Stock.json')
+        sells_path = os.path.join('src', 'DB', 'Sells.json')
+
+
+        stock_data = JsonServices.open_json_file(stock_path)
+        sells_data = JsonServices.open_json_file(sells_path)
+
+
+        # verificações de estoque!
+        if stock_data is None or stock_data == []:
+            print("Estoque vazio cadastre um filme antes")
+            return None
+        
+        DataValidator.verify_id(id_movie, stock_data)
+
+        quantity_stock = stock_data[id_movie - 1]['quantity']
+        
+        if quantity_stock == 0:
+            print("Estoque vazio")
+            return None
+        
+        if quantity_stock < quantity:
+            print(f"Quantidade em estoque insuficiente restam apenas: {quantity_stock}")
+            return None
+        
+        # Verificação se o colchetes das vendas estão no arquivo.
+        if sells_data is None:
+            sells_data = []
+        
+
+        map_data = {
+            'id_movie': id_movie,
+            'quantity': quantity,
+            'valor': stock_data[id_movie - 1]['valor'] * quantity,
+            'date ' : datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        }
+        
+
+        #atualiza a quantidade do estoque e salva corrigido.
+        quantity_stock = quantity_stock - quantity
+        stock_data[id_movie - 1]['quantity'] = quantity_stock
+        
+        JsonServices.save_json_file(stock_path, stock_data)
+        
+        sells_data.append(map_data)
+        JsonServices.save_json_file(sells_path, sells_data)
+
+
+
 
 
 

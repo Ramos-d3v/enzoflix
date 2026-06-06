@@ -1,11 +1,22 @@
 [
     {
-        "title": "Up",
-        "years": 2009,
-        "rated": "PG",
-        "released": "29 May 2009",
-        "runtime": "96 min",
-        "genre": "Animation, Adventure, Comedy",
-        "quantity": 10
+        "title": "The Exorcist",
+        "years": 1973,
+        "rated": "R",
+        "released": "26 Dec 1973",
+        "runtime": "122 min",
+        "genre": "Horror",
+        "quantity": 13,
+        "valor": 50.0
+    },
+    {
+        "title": "Lucifer",
+        "years": 2016,
+        "rated": "TV-14",
+        "released": "25 Jan 2016",
+        "runtime": "42 min",
+        "genre": "Crime, Drama, Fantasy",
+        "quantity": 10,
+        "valor": 1200.0
     }
 ]

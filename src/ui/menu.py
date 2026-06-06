@@ -1,6 +1,8 @@
+import os
 from src.services.UserServices import UserServices
 from dotenv import load_dotenv
 from src.utils.ForceInput import ForceInput      
+from src.services.JsonServices import JsonServices
 
 class Menu: 
     def __init__(self,data_stock,data_sales, url: str):
@@ -22,11 +24,27 @@ class Menu:
 """)
         for id_movie, movie in enumerate(self.data_stock):
             print(f"id: {id_movie + 1} - Movie: {movie['title']} - Quantity: {movie['quantity']}")
-    
+
     
     def menu(self,url: str) -> None:
-        self.presentMenu()
+        
+        path_stock = os.path.join('src', 'DB', 'Stock.json')
+        path_sales = os.path.join('src', 'DB', 'Sells.json')
+        
+
+
         while True:
+
+            stock_data = JsonServices.open_json_file(path_stock) or []
+            sales_data = JsonServices.open_json_file(path_sales) or []
+
+            self.data_stock = stock_data
+            self.data_sales = sales_data
+            
+            self.caixa  = sum(sale['valor'] for sale in sales_data)
+
+
+            self.presentMenu()
         
             print("""
                   
@@ -50,11 +68,15 @@ class Menu:
                     break
                 case 1:
                     print("Registarr venda de filme")
+                    id_movie = ForceInput.force_int("Digite o id do filme que quer vender:  ")
+                    quantity = ForceInput.force_int("Digite a quantidade: ")
+                    UserServices.register_movie_sell(id_movie, quantity)
                 case 2:
                     print("Cadastrar novo filme")
                     tittle = ForceInput.force_str("Digite o nome do filme: ")
                     quantity = ForceInput.force_int("Digite a quantidade: ")
-                    UserServices.register_film(tittle, quantity ,url)
+                    valor = ForceInput.force_float("Digite o valor: ")
+                    UserServices.register_film(tittle, quantity, valor ,url)
                 case 3:
                     print("Alterar preço de um filme")
                 case 4:
