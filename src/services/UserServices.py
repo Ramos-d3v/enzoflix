@@ -83,7 +83,9 @@ class UserServices:
             print("Estoque vazio cadastre um filme antes")
             return None
         
-        DataValidator.verify_id(id_movie, stock_data)
+        if not DataValidator.verify_id(id_movie, stock_data):
+            return None
+        
 
         quantity_stock = stock_data[id_movie - 1]['quantity']
         
@@ -144,8 +146,13 @@ class UserServices:
         stock_path = os.path.join("src", "DB", "Stock.json")
         stock_data = JsonServices.open_json_file(stock_path)
 
+
+
         if stock_data is None:
             print("O estoque esta vazaio")
+            return None
+        
+        if not DataValidator.verify_id(id_movie, stock_data):
             return None
         
         if quantity <= 0:
@@ -213,5 +220,31 @@ class UserServices:
             return
         for sales in sales_data:
             print(f"=========RELATORIO DE VENDAS========= \nid:{sales['id_movie']}\nQuantidade Vendida: {sales['quantity']}\nValor de venda: {sales['valor']}\nData da venda: {sales['date ']}\n=======================================================\n")
+        return
+    
+    @staticmethod
+    def promotions(comand:int, percentage: int) -> None:
+        
+        porcentage_value = (100 - percentage) / 100
+        
+        stock_path = os.path.join("src", "DB", "Stock.json")
+        stock_data = JsonServices.open_json_file(stock_path)
+        if stock_data is None:
+            print("O estoque esta vazaio")
+            return None
+
+        match comand:
+            case 1:
+                id_movie = ForceInput.force_int("Digite o id do filme que quer aplicar a promoção:  ")
+                DataValidator.verify_id(id_movie, stock_data)    
+                stock_data[id_movie - 1]['valor'] *= porcentage_value
+                JsonServices.save_json_file(stock_path, stock_data) 
+            case 2:
+                for movie in stock_data:
+                    movie['valor'] *= porcentage_value
+                JsonServices.save_json_file(stock_path, stock_data)
+            case _:
+                print("Comando invalido")
+
         return
     

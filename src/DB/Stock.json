@@ -7,7 +7,7 @@
         "runtime": "122 min",
         "genre": "Horror",
         "quantity": 50,
-        "valor": 50.0
+        "valor": 45.0
     },
     {
         "title": "How to Train Your Dragon",
@@ -17,6 +17,6 @@
         "runtime": "98 min",
         "genre": "Animation, Action, Adventure",
         "quantity": 30,
-        "valor": 100.0
+        "valor": 90.0
     }
 ]

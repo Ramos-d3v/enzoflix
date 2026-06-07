@@ -99,6 +99,13 @@ class Menu:
                         print("Nenhum filme encontrado")
                 case 6:
                     print("Promoções")
+                    print("===========Promoções=============")
+                    print("1 - Para aplicar desconto em apenas um item.")
+                    print("2 - Para aplcar desconto em tudo!")        
+                    comand = ForceInput.force_int("CoLoque o que deseja fazer: ")
+                    percentage = ForceInput.force_int("Digite a porcentagem: ")
+                    UserServices.promotions(comand, percentage)
+                
                 case 7:
                     UserServices.show_nota_fiscal()
                 case 8:
