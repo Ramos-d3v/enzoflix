@@ -1,4 +1,5 @@
 import os
+from xml.dom import UserDataHandler
 from src.services.UserServices import UserServices
 from dotenv import load_dotenv
 from src.utils.ForceInput import ForceInput      
@@ -73,7 +74,7 @@ class Menu:
                     UserServices.register_movie_sell(id_movie, quantity)
                 case 2:
                     print("Cadastrar novo filme")
-                    tittle = ForceInput.force_str("Digite o nome do filme: ")
+                    tittle = ForceInput.force_str("Digite o nome do filme(EM INGLÊS): ")
                     quantity = ForceInput.force_int("Digite a quantidade: ")
                     valor = ForceInput.force_float("Digite o valor: ")
                     UserServices.register_film(tittle, quantity, valor ,url)
@@ -89,10 +90,6 @@ class Menu:
                     UserServices.sum_stock(id_movie, quantity)
                 case 5:
                     print("Pesquisar por Nome/Autor/ano")
-                    print("1 - Ver Todos os filmes")
-                    print("2 - Nome")
-                    print("3 - Autor")
-                    print("4 - Ano")
                     search_comand = ForceInput.force_int("Digite pelo que quer procurar: ")
                     filter = UserServices.search_stock(search_comand)
                     if filter:
@@ -103,7 +100,7 @@ class Menu:
                 case 6:
                     print("Promoções")
                 case 7:
-                    
+                    UserServices.show_nota_fiscal()
                 case 8:
                     print("Painel de estatísticas e balanço")
                 case _:
