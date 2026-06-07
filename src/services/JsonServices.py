@@ -3,7 +3,7 @@ import json, os
 class JsonServices:
 
     @staticmethod
-    def json_verification() -> None:
+    def json_verification() -> bool:
         stock_path = os.path.join('src', 'DB', 'Stock.json')
         sells_path = os.path.join('src', 'DB', 'Sells.json')
 
@@ -18,7 +18,9 @@ class JsonServices:
                     print(f"Arquivo JSON criado em: {caminho}")
             else:
                 print(f"Arquivo JSON já existe em: {caminho}")
-            
+                return False 
+        return True
+    
 
 
 
