@@ -1,6 +1,4 @@
 import requests
-from xmlrpc.client import ResponseError
-
 class OMDBRequest:
 
     @staticmethod
@@ -8,7 +6,7 @@ class OMDBRequest:
         try:
             response = requests.get(f'{url}&t={title}')
             return response.json()
-        except ResponseError as e:
+        except Exception as e:
             print(f"Error on request: {e}" )
             return None
 
